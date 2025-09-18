@@ -1,0 +1,64 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ coursAEditerId === null ? 'Créer un Nouveau Cours' : 'Modifier le Cours' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" class="form">
+        <mat-form-field appearance="outline">
+          <mat-label>Libellé</mat-label>
+          <input matInput type="text" name="libelle" [(ngModel)]="newCours.libelle" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Volume Horaire</mat-label>
+          <input matInput type="number" name="volumeHoraire" [(ngModel)]="newCours.volumeHoraire" required>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit">
+          {{ coursAEditerId === null ? 'Ajouter' : 'Mettre à jour' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="list-card">
+    <mat-card-header>
+      <mat-card-title>Liste des Cours</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p *ngIf="coursList.length === 0">Chargement ou aucun cours disponible...</p>
+      <mat-list *ngIf="coursList.length > 0">
+        <div *ngFor="let cours of coursList">
+            <mat-list-item>
+              <span matListItemTitle>{{ cours.libelle }}</span>
+              <span matListItemLine>Volume : {{ cours.volumeHoraire }}h</span>
+              <span class="spacer"></span>
+
+              <button mat-icon-button title="Voir les supports" color="accent" (click)="loadSupports(cours.id)">
+                  <mat-icon>folder_open</mat-icon>
+              </button>
+              <button mat-icon-button title="Uploader un support" (click)="fileInput.click()">
+                  <mat-icon>upload_file</mat-icon>
+              </button>
+              <input hidden type="file" #fileInput (change)="onFileSelected($event, cours.id)">
+
+              <button mat-icon-button title="Modifier" color="primary" (click)="chargerCoursPourModification(cours)">
+                  <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button title="Supprimer" color="warn" (click)="deleteCours(cours.id)">
+                  <mat-icon>delete</mat-icon>
+              </button>
+            </mat-list-item>
+
+            <mat-list class="support-list" *ngIf="supportsMap[cours.id]">
+              <mat-list-item *ngFor="let support of supportsMap[cours.id]">
+                  <mat-icon matListItemIcon>picture_as_pdf</mat-icon>
+                  <button mat-button (click)="downloadSupport(support.nomFichier)">
+                      {{ support.nomFichier }}
+                  </button>
+              </mat-list-item>
+            </mat-list>
+        </div>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,83 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Tableau de Bord Enseignant</mat-card-title>
+      <mat-card-subtitle>Faire l'appel pour une séance</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Choisir une de vos séances</mat-label>
+        <mat-select [(ngModel)]="selectedSeance" (selectionChange)="chargerFeuillePresence()">
+          <mat-option *ngFor="let seance of mesSeances" [value]="seance">
+            {{ seance.cours.libelle }} - {{ seance.jour }} ({{ seance.heureDebut }} - {{ seance.heureFin }})
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="list-card">
+    <mat-card-header>
+      <mat-card-title>Mes Cours et Documents</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <div *ngFor="let cours of mesCours">
+          <mat-list-item>
+            <span matListItemTitle>{{ cours.libelle }}</span>
+            <span class="spacer"></span>
+            <button mat-icon-button (click)="loadSupports(cours.id)">
+              <mat-icon>folder</mat-icon>
+            </button>
+            <button mat-icon-button (click)="loadDocumentsPartages(cours.id)">
+              <mat-icon>folder_shared</mat-icon>
+            </button>
+            <button mat-icon-button (click)="partageFileInput.click()">
+              <mat-icon>share</mat-icon>
+            </button>
+            <input hidden type="file" #partageFileInput (change)="onPartageFileSelected($event, cours.id)">
+          </mat-list-item>
+
+          <mat-list class="support-list" *ngIf="supportsMap[cours.id]">
+            <mat-list-item *ngFor="let support of supportsMap[cours.id]">
+              <mat-icon matListItemIcon>picture_as_pdf</mat-icon>
+              <button mat-button (click)="downloadSupport(support.nomFichier)">
+                {{ support.nomFichier }}
+              </button>
+            </mat-list-item>
+          </mat-list>
+
+          <mat-list class="support-list" *ngIf="documentsPartagesMap[cours.id]">
+            <mat-list-item *ngFor="let doc of documentsPartagesMap[cours.id]">
+              <mat-icon matListItemIcon>file_present</mat-icon>
+              <button mat-button (click)="downloadSupport(doc.nomFichier)">
+                {{ doc.nomFichier }}
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="selectedSeance" class="list-card">
+    <mat-card-header>
+      <mat-card-title>Feuille de présence pour {{ selectedSeance.cours.libelle }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <mat-list-item *ngFor="let etudiant of etudiants">
+          <span matListItemTitle>{{ etudiant.prenom }} {{ etudiant.nom }}</span>
+          <span class="spacer"></span>
+          <mat-radio-group [(ngModel)]="presences[etudiant.id]">
+            <mat-radio-button value="PRESENT" color="primary">Présent</mat-radio-button>
+            <mat-radio-button value="ABSENT" color="warn">Absent</mat-radio-button>
+          </mat-radio-group>
+        </mat-list-item>
+      </mat-list>
+      <mat-card-actions align="end">
+        <button mat-raised-button color="primary" (click)="sauvegarder()">Enregistrer</button>
+      </mat-card-actions>
+    </mat-card-content>
+  </mat-card>
+</div>

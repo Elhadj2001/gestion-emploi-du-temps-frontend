@@ -1,0 +1,46 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ salleAEditerId === null ? 'Créer une Nouvelle Salle' : 'Modifier la Salle' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" class="salle-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Nom</mat-label>
+          <input matInput type="text" name="nom" [(ngModel)]="newSalle.nom" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Capacité</mat-label>
+          <input matInput type="number" name="capacite" [(ngModel)]="newSalle.capacite" required>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit">
+          {{ salleAEditerId === null ? 'Ajouter' : 'Mettre à jour' }}
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="list-card">
+    <mat-card-header>
+      <mat-card-title>Liste des Salles</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p *ngIf="salles.length === 0">Chargement ou aucune salle disponible...</p>
+      <mat-list *ngIf="salles.length > 0">
+        <mat-list-item *ngFor="let salle of salles">
+          <span matListItemTitle>{{ salle.nom }}</span>
+          <span matListItemLine>Capacité : {{ salle.capacite }}</span>
+          <span class="spacer"></span>
+          <button mat-icon-button color="primary" (click)="chargerSallePourModification(salle)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteSalle(salle.id)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </mat-list-item>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+</div>

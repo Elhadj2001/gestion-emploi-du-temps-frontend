@@ -1,0 +1,24 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+}
+mat-card {
+  width: 400px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+button {
+  width: 100%;
+}
+
+/* NOUVELLE RÈGLE POUR CENTRER LE LIEN */
+mat-card-actions {
+  display: flex;
+  justify-content: center;
+  padding: 0 16px 8px 16px; /* Ajoute un peu d'espace en bas */
+}

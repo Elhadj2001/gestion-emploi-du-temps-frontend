@@ -1,0 +1,24 @@
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+
+.schedule-card {
+  grid-column: 2;
+}
+
+table {
+  width: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.support-list {
+  margin-left: 40px;
+  border-left: 2px solid #f0f0f0;
+  padding-left: 15px;
+}

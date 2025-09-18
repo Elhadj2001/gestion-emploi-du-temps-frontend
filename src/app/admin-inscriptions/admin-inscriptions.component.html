@@ -1,0 +1,75 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Inscrire un Étudiant à un Cours</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="form-container">
+      <mat-form-field appearance="outline">
+        <mat-label>Choisir un étudiant</mat-label>
+        <mat-select name="etudiant" [(ngModel)]="selectedEtudiantId">
+          <mat-option *ngFor="let etudiant of etudiants" [value]="etudiant.id">
+            {{ etudiant.prenom }} {{ etudiant.nom }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Choisir un cours</mat-label>
+        <mat-select name="cours" [(ngModel)]="selectedCoursId" (selectionChange)="onCoursSelectionChange()">
+          <mat-option *ngFor="let cours of coursList" [value]="cours.id">
+            {{ cours.libelle }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" (click)="inscrire()" 
+              [disabled]="!selectedEtudiantId || !selectedCoursId">
+        Inscrire
+      </button>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card *ngIf="selectedCoursId">
+    <mat-card-header>
+      <mat-card-title>Étudiants inscrits au cours</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-form-field appearance="outline">
+        <mat-label>Sélectionner un cours pour voir les inscrits</mat-label>
+        <mat-select name="viewCours" [(ngModel)]="selectedCoursId" (selectionChange)="onCoursSelectionChange()">
+          <mat-option *ngFor="let cours of coursList" [value]="cours.id">
+            {{ cours.libelle }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div *ngIf="enrolledStudents.length > 0">
+        <table mat-table [dataSource]="enrolledStudents" class="mat-elevation-z8">
+          <!-- Prénom Column -->
+          <ng-container matColumnDef="prenom">
+            <th mat-header-cell *matHeaderCellDef> Prénom </th>
+            <td mat-cell *matCellDef="let element"> {{element.prenom}} </td>
+          </ng-container>
+
+          <!-- Nom Column -->
+          <ng-container matColumnDef="nom">
+            <th mat-header-cell *matHeaderCellDef> Nom </th>
+            <td mat-cell *matCellDef="let element"> {{element.nom}} </td>
+          </ng-container>
+
+          <!-- Email Column -->
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef> Email </th>
+            <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+      <div *ngIf="enrolledStudents.length === 0">
+        <p>Aucun étudiant inscrit à ce cours pour le moment.</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

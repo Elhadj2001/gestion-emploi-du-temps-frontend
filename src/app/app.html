@@ -1,0 +1,34 @@
+<mat-toolbar color="primary">
+  <span>Gestion Emploi du Temps</span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="authService.isLoggedIn()">
+
+    <!-- Admin Links -->
+    <ng-container *ngIf="authService.getUserRole() === 'ADMIN'">
+      <a mat-button routerLink="/admin/dashboard">Dashboard</a>
+      <a mat-button routerLink="/admin/emploi-du-temps">Emploi du Temps</a>
+      <a mat-button routerLink="/admin/salles">Salles</a>
+      <a mat-button routerLink="/admin/cours">Cours</a>
+      <a mat-button routerLink="/admin/inscriptions">Inscriptions</a>
+      <a mat-button routerLink="/admin/absences">Suivi Absences</a>
+    </ng-container>
+
+    <!-- Enseignant Links -->
+    <ng-container *ngIf="authService.getUserRole() === 'ENSEIGNANT'">
+      <a mat-button routerLink="/enseignant/dashboard">Mon Dashboard</a>
+    </ng-container>
+
+    <!-- Etudiant Links -->
+    <ng-container *ngIf="authService.getUserRole() === 'ETUDIANT'">
+      <a mat-button routerLink="/etudiant/dashboard">Mon Dashboard</a>
+    </ng-container>
+
+    <button mat-button (click)="logout()">Déconnexion</button>
+  </ng-container>
+
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet></router-outlet>
+</main>

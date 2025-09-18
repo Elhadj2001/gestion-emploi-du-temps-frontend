@@ -1,0 +1,63 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Mes Cours</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-list>
+        <div *ngFor="let cours of mesCours">
+          <mat-list-item>
+            <span matListItemTitle>{{ cours.libelle }}</span>
+            <span matListItemLine>Volume : {{ cours.volumeHoraire }}h</span>
+            <span class="spacer"></span>
+            <button mat-icon-button title="Voir les supports du cours" (click)="loadSupports(cours.id)">
+              <mat-icon>folder</mat-icon>
+            </button>
+          </mat-list-item>
+
+          <mat-list class="support-list" *ngIf="supportsMap[cours.id]">
+            <mat-list-item *ngFor="let support of supportsMap[cours.id]">
+              <mat-icon matListItemIcon>picture_as_pdf</mat-icon>
+              <button mat-button (click)="downloadSupport(support.nomFichier)">
+                {{ support.nomFichier }}
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </div>
+      </mat-list>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="schedule-card">
+    <mat-card-header>
+      <mat-card-title>Mon Emploi du Temps</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table mat-table [dataSource]="mesSeances" class="mat-elevation-z8">
+        <ng-container matColumnDef="jour">
+          <th mat-header-cell *matHeaderCellDef> Jour </th>
+          <td mat-cell *matCellDef="let seance"> {{seance.jour}} </td>
+        </ng-container>
+        <ng-container matColumnDef="heures">
+          <th mat-header-cell *matHeaderCellDef> Heures </th>
+          <td mat-cell *matCellDef="let seance"> {{seance.heureDebut}} - {{seance.heureFin}} </td>
+        </ng-container>
+        <ng-container matColumnDef="cours">
+          <th mat-header-cell *matHeaderCellDef> Cours </th>
+          <td mat-cell *matCellDef="let seance"> {{seance.cours.libelle}} </td>
+        </ng-container>
+        <ng-container matColumnDef="enseignant">
+          <th mat-header-cell *matHeaderCellDef> Enseignant </th>
+          <td mat-cell *matCellDef="let seance"> {{seance.enseignant.prenom}} {{seance.enseignant.nom}} </td>
+        </ng-container>
+        <ng-container matColumnDef="salle">
+          <th mat-header-cell *matHeaderCellDef> Salle </th>
+          <td mat-cell *matCellDef="let seance"> {{seance.salle.nom}} </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,10 @@
+.container { padding: 20px; }
+mat-form-field { width: 100%; }
+.list-card { margin-top: 20px; }
+.spacer { flex: 1 1 auto; }
+.seuil-depasse {
+  background-color: #ffd7d7; /* Fond rouge clair */
+  color: #b71c1c; /* Texte rouge foncé */
+  font-weight: bold;
+  border-radius: 4px;
+}

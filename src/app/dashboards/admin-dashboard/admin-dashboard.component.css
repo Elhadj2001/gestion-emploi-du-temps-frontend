@@ -1,0 +1,13 @@
+.container { padding: 20px; }
+table { width: 100%; }
+mat-form-field { width: 150px; }
+.container { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+table { width: 100%; }
+.user-create-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  gap: 15px;
+}
+.user-create-form button {
+  grid-column: 1 / -1; /* Le bouton prend toute la largeur */
+}
